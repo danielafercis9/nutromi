@@ -45,7 +45,7 @@ def test_recommendations_respect_hard_filters(client):
         row = rec.df.iloc[rec.by_id[r["recipe_id"]]]
         assert r["total_time_min"] <= 30
         assert r["missing_cost_usd"] <= 3
-        assert "peanut" not in row["allergens"]
+        assert "peanut" not in rec.ids("allergens", rec.by_id[r["recipe_id"]])
         assert row["meal_type"] != "sauce"
         assert r["have_ingredients"] and row["n_core_ingredients"] >= 2
         assert set(r["why"]) == {"es", "en"}
@@ -103,7 +103,7 @@ def test_ltr_respects_the_same_hard_filters(client, liked):
     for r in out["results"]:
         row = rec.df.iloc[rec.by_id[r["recipe_id"]]]
         assert r["total_time_min"] <= 30 and r["missing_cost_usd"] <= 3
-        assert "peanut" not in row["allergens"] and row["meal_type"] != "sauce"
+        assert "peanut" not in rec.ids("allergens", rec.by_id[r["recipe_id"]]) and row["meal_type"] != "sauce"
         assert r["have_ingredients"] and row["n_core_ingredients"] >= 2
 
 

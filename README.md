@@ -1,14 +1,3 @@
----
-title: Nutromi API
-emoji: 🥗
-colorFrom: green
-colorTo: yellow
-sdk: docker
-app_port: 7860
-pinned: false
-short_description: Recipe recommender for students (pantry, budget, goals)
----
-
 # Nutromi: recommendation model
 
 Recommends recipes from what a student has in the pantry, their budget, time and nutrition goal.
@@ -44,7 +33,7 @@ request. A recipe is kept only if every ingredient is recognized (safety for all
 ```
 
 Then open `http://localhost:8000/docs` to try every call. The JSON shapes are in `docs/api_contract.md`.
-To put it online for the app (Hugging Face Spaces), follow `docs/deployment.md`.
+To put it online for the app (free on Render, via GitHub), follow `docs/deployment.md`.
 
 Two models answer the same call (request field `model`):
 - `baseline` (step 4): rule-based on purpose, hard filters + a weighted score (pantry coverage 45%,

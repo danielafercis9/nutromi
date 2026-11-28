@@ -76,7 +76,7 @@ def main():
     print(f"{len(events):,} liked reviews; {(events['DateSubmitted'] < CUTOFF).sum():,} before {CUTOFF.date()}")
 
     eligible_static = (rec.n_core >= 2) & (df["meal_type"].to_numpy() != "sauce")
-    core_lists = df["core_ingredient_ids"].tolist()
+    core_lists = rec.list_column("core_ingredient_ids")
     pop_bin = np.digitize(fb.n_rated, POP_BINS[1:-1], right=False)
 
     def sample(pool, target_bin, n_random, n_matched):

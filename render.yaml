@@ -1,0 +1,12 @@
+# Render Blueprint: creates the Nutromi API as a free Docker web service (see docs/deployment.md)
+services:
+  - type: web
+    name: nutromi-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NUTROMI_INTERACTIONS_PATH
+        value: /tmp/nutromi/interactions.jsonl

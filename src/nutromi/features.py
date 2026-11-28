@@ -17,10 +17,19 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from scipy import sparse
-from sklearn.feature_extraction.text import TfidfTransformer
-from sklearn.preprocessing import normalize
 
 from nutromi.meal_type import MEAL_TYPES
+
+
+def tfidf(counts: sparse.csr_matrix) -> sparse.csr_matrix:
+    """Same as scikit-learn's TfidfTransformer() defaults (smooth idf, L2-normalized rows), without
+    importing scikit-learn on the server (saves ~60 MB of memory)."""
+    n_docs = counts.shape[0]
+    doc_freq = np.bincount(counts.indices, minlength=counts.shape[1])
+    idf = np.log((1 + n_docs) / (1 + doc_freq)) + 1
+    weighted = (counts @ sparse.diags(idf)).tocsr()
+    norms = np.sqrt(np.asarray(weighted.multiply(weighted).sum(axis=1)).ravel())
+    return (sparse.diags(1 / np.where(norms > 0, norms, 1)) @ weighted).tocsr()
 
 PROCESSED = Path(__file__).resolve().parents[2] / "data" / "processed"
 POPULARITY_PATH = PROCESSED / "recipe_popularity.parquet"
@@ -50,8 +59,8 @@ class FeatureBuilder:
 
         # TF-IDF over canonical ingredients (salt / pepper / water excluded)
         keep = np.array([not rec.matcher[i].assumed_available for i in rec.ing_index], dtype=float)
-        counts = rec.all_m @ sparse.diags(keep)
-        self.tfidf = normalize(TfidfTransformer().fit_transform(counts)).tocsr()
+        counts = (rec.all_m @ sparse.diags(keep)).tocsr()
+        self.tfidf = tfidf(counts)
         self.idf_keep = keep
 
         self.meal_type = df["meal_type"].to_numpy()

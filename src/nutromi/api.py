@@ -15,12 +15,14 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
 
+import numpy as np
 import pandas as pd
+import pyarrow.parquet as pq
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, model_validator
 
-from nutromi.recommender import PROCESSED, Recommender, Request, RequestError
+from nutromi.recommender import PROCESSED, Recommender, Request, RequestError, release_memory
 
 # On a hosted server set NUTROMI_INTERACTIONS_PATH to a writable place (free hosts wipe it on every redeploy;
 # move interactions to Supabase for anything permanent)
@@ -34,8 +36,13 @@ STATE: dict = {}
 async def lifespan(app: FastAPI):
     rec = Recommender()
     STATE["rec"] = rec
-    ri = pd.read_parquet(PROCESSED / "recipe_ingredients.parquet")
-    STATE["recipe_ingredients"] = {rid: g.sort_values("position") for rid, g in ri.groupby("recipe_id")}
+    # one sorted Arrow table + row offsets per recipe (a dict of 82k small DataFrames used ~480 MB)
+    ri = pq.read_table(PROCESSED / "recipe_ingredients.parquet", use_threads=False,
+                       columns=["recipe_id", "position", "raw_name", "quantity_raw", "quantity", "ingredient_id"])
+    ri = ri.sort_by([("recipe_id", "ascending"), ("position", "ascending")]).combine_chunks()
+    STATE["ri"] = ri
+    STATE["ri_ids"] = ri.column("recipe_id").to_numpy()
+    release_memory()
     STATE["search"] = [(i, _fold(f"{i} {x.name_es} {x.name_en}")) for i, x in rec.matcher.ingredients.items()]
     yield
     STATE.clear()
@@ -121,13 +128,15 @@ def recipe(recipe_id: int, pantry: str | None = None):
     r = rec.df.iloc[k]
     have = set(pantry.split(",")) if pantry else None
     items = []
-    for row in STATE["recipe_ingredients"][recipe_id].itertuples():
-        ing = rec.matcher[row.ingredient_id]
-        item = {"id": row.ingredient_id, "name_es": ing.name_es, "name_en": ing.name_en,
-                "original_text": f"{row.quantity_raw} {row.raw_name}".strip(),
-                "quantity": None if pd.isna(row.quantity) else float(row.quantity)}
+    lo, hi = np.searchsorted(STATE["ri_ids"], [recipe_id, recipe_id + 1])
+    for row in STATE["ri"].slice(lo, hi - lo).to_pylist():
+        ing = rec.matcher[row["ingredient_id"]]
+        quantity = row["quantity"]
+        item = {"id": row["ingredient_id"], "name_es": ing.name_es, "name_en": ing.name_en,
+                "original_text": f"{row['quantity_raw']} {row['raw_name']}".strip(),
+                "quantity": None if quantity is None or quantity != quantity else float(quantity)}
         if have is not None:
-            item["in_pantry"] = row.ingredient_id in have or ing.assumed_available
+            item["in_pantry"] = row["ingredient_id"] in have or ing.assumed_available
         items.append(item)
     cps = rec.cost_per_serving[k]
     return {
@@ -138,12 +147,12 @@ def recipe(recipe_id: int, pantry: str | None = None):
         "total_time_min": int(r["total_min"]),
         "servings": None if pd.isna(r["servings"]) else int(r["servings"]),
         "ingredients": items,
-        "instructions": [html.unescape(s) for s in r["instructions"]],
+        "instructions": [html.unescape(s) for s in rec.ids("instructions", k)],
         "nutrition_per_serving": {"kcal": round(float(r["kcal"])), "protein_g": round(float(r["protein_g"]), 1),
                                   "carbs_g": round(float(r["carbs_g"]), 1), "fat_g": round(float(r["fat_g"]), 1)},
         "nutrition_reliable": bool(r["nutrition_reliable"]),
         "cost_per_serving_usd": None if pd.isna(cps) else round(float(cps), 2),
-        "allergens": list(r["allergens"]),
+        "allergens": rec.ids("allergens", k),
         "is_vegetarian": bool(r["is_vegetarian"]),
         "is_vegan": bool(r["is_vegan"]),
         "rating": None if pd.isna(r["rating"]) else float(r["rating"]),

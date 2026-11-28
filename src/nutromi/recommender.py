@@ -23,14 +23,19 @@ Score (0-1) = weighted mix of
 - rating: Food.com rating, shrunk towards the average when there are few reviews
 """
 
+import ctypes
+import gc
 import html
 import json
+import sys
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pyarrow as pa
+import pyarrow.parquet as pq
 from scipy import sparse
 
 from nutromi.costs import PriceBook
@@ -42,8 +47,24 @@ POPULARITY_PATH = PROCESSED / "recipe_popularity.parquet"
 LTR_PATH = Path(__file__).resolve().parents[2] / "models" / "ltr_v1.json"
 MODEL_VERSION = "baseline_v0"
 MODELS = ("baseline", "ltr")
+LIST_COLUMNS = ["ingredient_ids", "core_ingredient_ids", "allergens", "instructions"]
+UNUSED_COLUMNS = {"keywords", "prep_min", "cook_min", "fiber_g", "sugar_g", "sodium_mg", "n_unique_ingredients"}
 LTR_CANDIDATES = 3000  # the learned ranker re-orders the baseline's best 3,000 candidates
 LTR_ML_SHARE = 0.5     # served score = 50% learned ranker + 50% rule (pantry fit, cost, rating)
+
+
+pa.set_memory_pool(pa.system_memory_pool())  # Arrow's own allocator keeps ~150 MB reserved after loading
+
+
+def release_memory():
+    """Give memory freed after loading back to the operating system (free hosts allow only 512 MB)."""
+    gc.collect()
+    pa.default_memory_pool().release_unused()
+    if sys.platform.startswith("linux"):
+        try:
+            ctypes.CDLL("libc.so.6").malloc_trim(0)
+        except OSError:
+            pass
 
 
 def minmax(x):
@@ -109,24 +130,39 @@ class Recommender:
         self.weights = weights or BASELINE_WEIGHTS
         self.min_core = min_core                  # recipes with fewer main ingredients are never shown
         self.pantry_use_share = pantry_use_share  # part of "coverage" that rewards using more of the pantry
-        df = pd.read_parquet(catalog_path).reset_index(drop=True)
+        # List columns stay as compact Arrow arrays (millions of Python objects otherwise: ~400 MB);
+        # read one row with self.ids(column, row). Unused columns are not loaded.
+        table = pq.read_table(catalog_path, use_threads=False,  # one column at a time: lower peak memory
+                              columns=[c for c in pq.read_schema(catalog_path).names if c not in UNUSED_COLUMNS])
+        self._lists = {c: table.column(c).combine_chunks() for c in LIST_COLUMNS}
+        df = table.drop_columns(LIST_COLUMNS).to_pandas()
+        del table
         self.df = df
         self.package_usd = {i: self.prices.price(i).package_usd for i in self.matcher.ingredients}
 
         # recipe x ingredient matrices so a request is a few matrix-vector products
         self.ing_index = {i: k for k, i in enumerate(self.matcher.ingredients)}
-        self.core_m = self._binary_matrix(df["core_ingredient_ids"], self.ing_index)
-        self.all_m = self._binary_matrix(df["ingredient_ids"], self.ing_index)
-        self.allergen_m = self._binary_matrix(df["allergens"], {a: k for k, a in enumerate(ALLERGENS)})
+        self.core_m = self._binary_matrix(self._lists["core_ingredient_ids"], self.ing_index)
+        self.all_m = self._binary_matrix(self._lists["ingredient_ids"], self.ing_index)
+        self.allergen_m = self._binary_matrix(self._lists["allergens"], {a: k for k, a in enumerate(ALLERGENS)})
         self.price_vec = np.array([self.package_usd[i] for i in self.ing_index])
         self.core_cost = self.core_m @ self.price_vec
         self.n_core = df["n_core_ingredients"].to_numpy()
 
-        # pantry-independent values, computed once
-        static = [self.prices.recipe_cost(ids, servings=s) for ids, s in zip(df["ingredient_ids"], df["servings"])]
-        self.cost_per_serving = np.array([c["cost_per_serving_usd"] if c["cost_per_serving_usd"] is not None
-                                          else np.nan for c in static])
-        self.price_coverage = np.array([c["price_coverage"] for c in static])
+        # pantry-independent costs, computed once (same rules as PriceBook.recipe_cost, as matrix products)
+        ids = list(self.ing_index)
+        prices = [self.prices.price(i) for i in ids]
+        paid = sparse.diags([0.0 if self.prices.is_free(i) else 1.0 for i in ids])
+        paid_m = self.all_m @ paid
+        n_paid = np.asarray(paid_m.sum(axis=1)).ravel()
+        observed = paid_m @ np.array([p.source == "observed" for p in prices], dtype=float)
+        self.price_coverage = np.where(n_paid > 0, np.round(observed / np.maximum(n_paid, 1), 2), 1.0)
+        per_g = np.array([np.nan if p.per_g_usd is None else p.per_g_usd for p in prices])
+        portion = np.array([self.prices.portion_g(i) or 0.0 for i in ids])
+        per_serving = np.round(paid_m @ np.nan_to_num(per_g * portion, nan=0.0), 2)
+        unknown_price = (paid_m @ np.isnan(per_g).astype(float)) > 0
+        no_servings = df["servings"].isna().to_numpy()
+        self.cost_per_serving = np.where(no_servings | unknown_price, np.nan, per_serving)
         mean_rating = df["rating"].mean()
         n = df["review_count"].to_numpy()
         r = df["rating"].fillna(mean_rating).to_numpy()
@@ -134,6 +170,7 @@ class Recommender:
         self.rating_score = (bayes - 1) / 4
         self.by_id = {rid: k for k, rid in enumerate(df["recipe_id"])}
         self._load_ltr(ltr_path)
+        release_memory()
 
     def _load_ltr(self, path: Path):
         """Load the learned ranker if it has been trained; otherwise only the baseline is offered."""
@@ -146,21 +183,38 @@ class Recommender:
         import xgboost as xgb
         from nutromi.features import FeatureBuilder
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
-        self.ltr = xgb.XGBRanker()
-        self.ltr.load_model(path)
+        self.ltr = xgb.Booster(model_file=str(path))  # plain Booster: no scikit-learn needed on the server
+        self.ltr_trees = int(meta["best_iteration"]) + 1
         self.ltr_features = meta["features"]
         self.ltr_version = meta["model_version"]
         self.features = FeatureBuilder(self)
         self.default_model = "ltr"
 
+    def predict_ltr(self, features: pd.DataFrame) -> np.ndarray:
+        import xgboost as xgb
+        data = xgb.DMatrix(features[self.ltr_features])
+        return self.ltr.predict(data, iteration_range=(0, self.ltr_trees))
+
+    def ids(self, column: str, row: int) -> list:
+        """One recipe's list column (ingredient_ids, core_ingredient_ids, allergens, instructions)."""
+        return self._lists[column][row].as_py()
+
+    def list_column(self, column: str) -> list[list]:
+        """A whole list column as Python lists (pipeline scripts only; uses a lot of memory)."""
+        return self._lists[column].to_pylist()
+
     @staticmethod
-    def _binary_matrix(lists, index):
-        rows, cols = [], []
-        for r, items in enumerate(lists):
-            for item in set(items):
-                rows.append(r)
-                cols.append(index[item])
-        return sparse.csr_matrix((np.ones(len(rows)), (rows, cols)), shape=(len(lists), len(index)))
+    def _binary_matrix(lists: pa.ListArray, index: dict):
+        offsets = lists.offsets.to_numpy()
+        values = lists.flatten().to_numpy(zero_copy_only=False)
+        cols = pd.Index(list(index)).get_indexer(values)
+        if (cols < 0).any():
+            raise ValueError(f"unknown ids in catalog: {set(values[cols < 0])}")
+        rows = np.repeat(np.arange(len(lists)), np.diff(offsets))
+        m = sparse.csr_matrix((np.ones(len(rows)), (rows, cols)), shape=(len(lists), len(index)))
+        m.sum_duplicates()
+        m.data[:] = 1.0  # an id listed twice still counts once
+        return m
 
     def _vector(self, ids, index):
         v = np.zeros(len(index))
@@ -262,7 +316,7 @@ class Recommender:
             keep = np.argsort(-score, kind="stable")[:LTR_CANDIDATES]
             idx, coverage, missing_cost = idx[keep], coverage[keep], missing_cost[keep]
             liked = [self.by_id[r] for r in req.liked_recipe_ids]
-            ml = self.ltr.predict(self.features.build(idx, list(pantry), liked_idx=liked)[self.ltr_features])
+            ml = self.predict_ltr(self.features.build(idx, list(pantry), liked_idx=liked))
             # the ranker alone ignores the pantry (Food.com users didn't care about it), so it is mixed
             # 50/50 with the rule score (agreed trade-off, see reports/evaluation_report.md)
             score = LTR_ML_SHARE * minmax(ml) + (1 - LTR_ML_SHARE) * minmax(rule_no_goal[keep])
@@ -275,7 +329,7 @@ class Recommender:
         results = []
         for rank, j in enumerate(order, start=1):
             k = int(idx[j])
-            core = df.at[k, "core_ingredient_ids"]
+            core = self.ids("core_ingredient_ids", k)
             results.append(self._result(k, rank, float(score[j]), float(coverage[j]),
                                         [i for i in core if i in pantry], [i for i in core if i not in pantry],
                                         float(missing_cost[j]), req))

@@ -1,0 +1,271 @@
+id,name_en,name_es,group,allergens,is_meat,is_animal,assumed_available,pattern
+water,Water,Agua,staple,,0,0,1,^(boiling |cold |hot |warm |ice |iced |tap |lukewarm |filtered |fresh |tepid |very hot |ice cold |ice-cold )?water$|^ice( cubes?)?$|^crushed ice$
+vegan_substitute,Plant-based substitute,Sustituto vegetal (carne / queso),legume,soy,0,0,0,\b(vegetarian|vegan|veggie|meatless|soy|tofu|tofutti)\b.*(bacon|sausages?|hot dogs?|ground beef|chicken|burgers?|crumbles|cheese|sour cream|mozzarella|cheddar|parmesan)
+pork,Pork,Cerdo,meat,,1,1,0,salt pork
+white_fish,White fish,Pescado blanco (tilapia / corvina),seafood,fish,1,1,0,salt cod|bacalao
+tomato,Tomato,Tomate,vegetable,,0,0,0,beefsteak tomato|egg tomato
+pudding_mix,Pudding mix,Mezcla para pudín / flan,baking,milk,0,1,0,pudding
+liquor,Liquor,Licor,beverage,,0,0,0,cr[eè]me de (cacao|menthe|cassis|banane)|coffee liqueur|chocolate liqueur
+candy,Candy / caramel,Dulces / caramelo,sweetener,milk,0,1,0,^(?!.*(schnapps|liqueur|nut|almond|pecan)).*(butterscotch|toffee|caramels?\b|heath|\bm ?& ?ms?\b|\bcand(y|ies)\b|sprinkles|jimmies)
+baking_mix,Baking mix,Mezcla para hornear / pancakes,baking,wheat;milk,0,1,0,cake mix|brownie mix|muffin mix|cookie mix
+cookies,Cookies,Galletas dulces,baking,wheat;milk,0,1,0,^(?!.*(nut|almond|pecan)).*(cookies?\b|\bwafers?\b|oreos?\b|biscotti|gingersnaps?|shortbread|\bnilla\b)
+flour,Flour,Harina de trigo,baking,wheat,0,0,0,bread flour|cake flour|pastry flour
+tuna,Tuna,Atún,seafood,fish,1,1,0,tuna
+salmon,Salmon,Salmón,seafood,fish,1,1,0,salmon|\blox\b
+shrimp,Shrimp,Camarón,seafood,shellfish,1,1,0,shrimp|prawns?
+other_seafood,Other shellfish,Mariscos (conchas / cangrejo / calamar),seafood,shellfish,1,1,0,\bscallops?\b|\bclams?\b|mussels?|\bcrab|lobster|oysters?(?! sauce)|squid|calamari|octopus|crawfish|crayfish|surimi
+sardines,Sardines / anchovies,Sardinas / anchoas,seafood,fish,1,1,0,anchov|sardines?
+white_fish,White fish,Pescado blanco (tilapia / corvina),seafood,fish,1,1,0,tilapia|\bcod\b|halibut|catfish|haddock|\bsole\b|flounder|mahi|snapper|whitefish|white fish|trout|\bbass\b|perch|orange roughy|pollock|swordfish|grouper|corvina|fish fillets?|^fish$|fish steaks?
+seasoning_mix,Seasoning mix,Sazonador / condimento mixto,herb_spice,,0,0,0,seasoning salt|seasoned salt|garlic salt|onion salt|celery salt|lemon pepper|italian seasoning|poultry seasoning|cajun seasoning|creole seasoning|taco seasoning|old bay|mrs\. dash|herbes de provence|adobo seasoning|seasoning|pumpkin pie spice|apple pie spice|five.spice|jerk|steak spice|spice mix|spice blend|all-purpose seasoning
+salt,Salt,Sal,staple,,0,0,1,\bsalt\b
+canned_soup,Canned cream soup,Sopa en lata / crema,condiment,milk;wheat,1,1,0,cream of (mushroom|chicken|celery|potato|broccoli)|condensed .*soup|soup mix|onion soup|tomato soup|\bsoup\b
+vegetable_broth,Vegetable broth,Caldo de verduras,condiment,,0,0,0,vegetable (broth|stock|bouillon)|veggie (broth|stock)
+beef_broth,Beef broth,Caldo de res,condiment,,1,1,0,beef (broth|stock|bouillon|consomme)|consomme|beef base
+chicken_broth,Chicken broth,Caldo de pollo,condiment,,1,1,0,\bbroth\b|\bstock\b|bouillon|chicken base
+peanut_butter,Peanut butter,Mantequilla de maní,nut_seed,peanut,0,0,0,peanut butter
+ice_cream,Ice cream,Helado,dairy,milk,0,1,0,ice cream|frozen yogurt|sherbet|gelato|sorbet
+whipped_topping,Whipped cream,Crema batida,dairy,milk,0,1,0,cool whip|whipped topping|whipped cream|whipping topping
+cream_cheese,Cream cheese,Queso crema,dairy,milk,0,1,0,cream cheese|neufchatel|philadelphia
+cottage_cheese,Cottage / ricotta cheese,Queso cottage / ricotta,dairy,milk,0,1,0,cottage cheese|ricotta
+sour_cream,Sour cream,Crema agria,dairy,milk,0,1,0,sour cream|creme fraiche|crème fraîche
+cream,Cream,Crema de leche,dairy,milk,0,1,0,heavy cream|whipping cream|heavy whipping|double cream|single cream|light cream|half-and-half|half and half|table cream|^cream$|creamer
+parmesan,Parmesan cheese,Queso parmesano,dairy,milk,0,1,0,parmesan|parmigiano|romano|pecorino|grana padano|asiago
+mozzarella,Mozzarella,Queso mozzarella,dairy,milk,0,1,0,mozzarella|bocconcini
+fresh_cheese,Fresh / feta cheese,Queso fresco,dairy,milk,0,1,0,feta|queso fresco|goat cheese|chevre|chèvre|paneer|halloumi|queso blanco|farmer cheese
+specialty_cheese,Specialty cheese,Queso especial (suizo / azul / gouda),dairy,milk,0,1,0,swiss(?! chard)|gruyere|gruyère|emmental|emmenthal|provolone|gouda|\bedam\b|fontina|havarti|jarlsberg|\bbrie\b|camembert|mascarpone|blue cheese|bleu cheese|gorgonzola|roquefort|stilton|manchego|muenster|munster|cheese spread
+pasta,Pasta,Pasta / fideos,grain,wheat,0,0,0,ravioli|tortellini|gnocchi
+cheddar_cheese,Cheddar / yellow cheese,Queso cheddar / amarillo,dairy,milk,0,1,0,cheddar|colby|monterey|jack cheese|pepper jack|american cheese|velveeta|processed cheese|mexican.*cheese|taco cheese|cheese blend|\bcheese\b
+coconut_milk,Coconut milk,Leche de coco,other,,0,0,0,coconut milk|coconut cream
+plant_milk,Plant milk,Leche vegetal,other,soy;tree_nut,0,0,0,soy ?milk|almond milk|rice milk|oat milk|soya milk|cashew milk|non-dairy|nondairy
+evaporated_milk,Evaporated / condensed milk,Leche evaporada / condensada,dairy,milk,0,1,0,evaporated milk|condensed milk|sweetened condensed|dulce de leche
+milk_powder,Milk powder,Leche en polvo,dairy,milk,0,1,0,(powdered|dry|dried|instant) (nonfat )?milk|milk powder|nonfat dry milk
+buttermilk,Buttermilk,Suero de leche,dairy,milk,0,1,0,buttermilk
+milk,Milk,Leche,dairy,milk,0,1,0,chocolate milk
+cocoa_powder,Cocoa powder,Cacao en polvo,baking,,0,0,0,cocoa|cacao
+chocolate,Chocolate,Chocolate,baking,milk,0,1,0,chocolate|nutella
+yogurt,Yogurt,Yogur,dairy,milk,0,1,0,yogh?urt|yoghourt|yoplait|kefir
+milk,Milk,Leche,dairy,milk,0,1,0,\bmilk\b
+beans,Beans,Fréjol / frijoles,legume,,0,0,0,butter beans|lima beans
+margarine,Margarine,Margarina,fat_oil,,0,0,0,margarine|\boleo\b|butter substitute|butter spread|smart balance|i can't believe|country crock|earth balance|butter-flavored|butter flavored|vegetable spread|olive oil spread
+butter,Butter,Mantequilla,fat_oil,milk,0,1,0,\bbutter\b|ghee|clarified butter
+lard,Lard,Manteca de cerdo,fat_oil,,1,1,0,\blard\b|\bsuet\b|bacon (drippings|fat|grease)|drippings|schmaltz
+shortening,Vegetable shortening,Manteca vegetal,fat_oil,,0,0,0,shortening|crisco
+vegetable_oil,Vegetable oil,Aceite vegetal,fat_oil,,0,0,0,cooking spray|nonstick spray|non-stick spray|\bpam\b
+sesame_oil,Sesame oil,Aceite de ajonjolí,fat_oil,sesame,0,0,0,sesame oil
+olive_oil,Olive oil,Aceite de oliva,fat_oil,,0,0,0,olive oil
+coconut_oil,Coconut oil,Aceite de coco,fat_oil,,0,0,0,coconut oil
+vegetable_oil,Vegetable oil,Aceite vegetal,fat_oil,,0,0,0,(vegetable|canola|corn|sunflower|safflower|peanut|grapeseed|avocado|rapeseed|cooking|frying|salad|light) oil|^oil$|oil for frying
+mayonnaise,Mayonnaise,Mayonesa,condiment,egg,0,1,0,mayonnaise|\bmayo\b|miracle whip|aioli
+salad_dressing,Salad dressing,Aderezo para ensalada,condiment,egg;milk,0,1,0,dressing|vinaigrette|\branch\b(?!-style)
+rice_noodles,Rice noodles,Fideos de arroz,grain,,0,0,0,rice (noodles?|vermicelli|sticks)|glass noodles|bean thread|cellophane noodles
+egg_noodles,Egg noodles,Fideos de huevo,grain,wheat;egg,0,1,0,egg noodles?
+tortilla_chips,Tortilla chips,Nachos / tortillas fritas,grain,,0,0,0,tortilla chips|corn chips|fritos|doritos|nachos?
+corn_tortilla,Corn tortillas,Tortillas de maíz,grain,,0,0,0,corn tortillas?|tostadas?|taco shells?
+dough,Pastry dough,Masa (hojaldre / pizza / tarta),baking,wheat,0,0,0,puff pastry|pie crust|pie shell|pastry shell|phyllo|\bfilo\b|pizza dough|pizza crust|crescent roll|refrigerated biscuits|biscuit dough|pastry dough|tart shell|wonton wrappers?|egg roll wrappers?|dumpling wrappers?|pastry
+pasta,Pasta,Pasta / fideos,grain,wheat,0,0,0,noodles?|spaghetti(?! squash)|linguine|fettuccine|fettucine|penne|macaroni|orzo|rotini|rigatoni|angel hair|capellini|bow tie|bowtie|farfalle|pasta|lasagna|lasagne|\bziti\b|vermicelli|ramen|udon|soba|tagliatelle|pappardelle|fusilli|cavatappi|conchiglie|shells|manicotti
+egg,Eggs,Huevos,egg,egg,0,1,0,\beggs?\b|egg whites?|egg yolks?|egg substitute|egg beaters|egg replacer
+bread,Bread,Pan,grain,wheat,0,0,0,hamburger (buns?|rolls?)|hot dog (buns?|rolls?)
+ham,Ham,Jamón,meat,,1,1,0,\bham\b|jam[oó]n|prosciutto|canadian bacon|serrano ham
+bacon,Bacon,Tocino,meat,,1,1,0,bacon|pancetta
+sausage,Sausage / cold cuts,Salchicha / embutidos,meat,,1,1,0,sausage|chorizo|kielbasa|bratwurst|pepperoni|salami|hot dogs?|frankfurters?|wieners?|andouille|hot links|bologna|pastrami|mortadella|deli meat|lunch meat|luncheon meat
+ground_beef,Ground beef,Carne molida,meat,,1,1,0,ground beef|hamburger|ground chuck|ground round|ground sirloin|minced beef|beef mince|lean beef|\bmince\b|meatballs|ground meat
+chicken_breast,Chicken breast,Pechuga de pollo,meat,,1,1,0,chicken.*breast|breast.*chicken|chicken tenders?|chicken tenderloins?|chicken cutlets?|chicken fillets?
+chicken,Chicken (other cuts),Pollo (otras presas),meat,,1,1,0,chicken|\bhens?\b|poultry|cornish
+turkey,Turkey,Pavo,meat,,1,1,0,turkey
+pork,Pork,Cerdo,meat,,1,1,0,pork|^ribs$|spare ?ribs|baby back
+beef,Beef,Carne de res,meat,,1,1,0,beef|steak|sirloin|flank|\bchuck\b|brisket|stew meat|\broast\b|\bveal\b|tenderloin|rib ?eye|short ribs|prime rib|t-bone|top round|bottom round|skirt
+lamb,Lamb,Cordero,meat,,1,1,0,\blamb\b|mutton|goat meat
+fish_sauce,Fish sauce,Salsa de pescado,condiment,fish,1,1,0,fish sauce|nam pla
+worcestershire,Worcestershire sauce,Salsa inglesa,condiment,fish,1,1,0,worcestershire
+soy_sauce,Soy sauce,Salsa de soya,condiment,soy;wheat,0,0,0,soy sauce|soya sauce|\btamari\b|shoyu|liquid aminos|kecap
+oyster_sauce,Oyster sauce,Salsa de ostras,condiment,shellfish,1,1,0,oyster sauce
+hot_sauce,Hot sauce,Salsa picante / ají,condiment,,0,0,0,hot sauce|tabasco|sriracha|hot pepper sauce|chili garlic sauce|chile sauce|chili sauce|buffalo|cayenne pepper sauce|frank's|harissa|sambal
+asian_sauce,Asian sauce (hoisin / teriyaki),Salsa oriental (teriyaki / agridulce),condiment,soy;wheat,0,0,0,hoisin|teriyaki|sweet and sour|stir.fry sauce|ponzu|black bean sauce|plum sauce|duck sauce
+bbq_sauce,Barbecue sauce,Salsa BBQ,condiment,,0,0,0,barbecue|bbq|barbeque
+ketchup,Ketchup,Salsa de tomate (ketchup),condiment,,0,0,0,ketchup|catsup
+leafy_greens,Leafy greens (kale / chard),Hojas verdes (acelga / col rizada),vegetable,,0,0,0,mustard greens|\bkale\b|\bchard\b|collard|turnip greens|bok choy|pak choi
+mustard_powder,Mustard powder / seeds,Mostaza en polvo / semillas,herb_spice,,0,0,0,dry mustard|mustard (powder|seeds?)|ground mustard
+mustard,Mustard,Mostaza,condiment,,0,0,0,mustard
+vinegar,Vinegar,Vinagre,condiment,,0,0,0,vinegar
+pesto,Pesto,Pesto,condiment,milk;tree_nut,0,1,0,pesto
+salsa,Salsa,Salsa mexicana / pico de gallo,condiment,,0,0,0,salsa|picante|pico de gallo|enchilada sauce|taco sauce
+tomato_paste,Tomato paste,Pasta de tomate,condiment,,0,0,0,tomato paste
+tomato_sauce,Tomato sauce,Salsa de tomate / pomodoro,condiment,,0,0,0,tomato sauce|marinara|spaghetti sauce|pasta sauce|pizza sauce|tomato puree|tomato purée|passata|tomato juice|\bv8\b|vegetable juice
+canned_tomato,Canned tomatoes,Tomate en lata,vegetable,,0,0,0,diced tomato|crushed tomato|stewed tomato|whole tomatoes|canned tomato|tinned tomato|tomatoes and green chil|tomatoes with|rotel|ro-tel|chopped tomato|petite diced|fire.roasted tomato
+sun_dried_tomato,Sun-dried tomatoes,Tomate deshidratado,vegetable,,0,0,0,sun.dried tomato|sundried
+tomato,Tomato,Tomate,vegetable,,0,0,0,tomato
+wine,Wine,Vino,beverage,,0,0,0,\bwine\b|sherry|marsala|mirin|\bsake\b|\bport\b|vermouth|madeira|champagne|prosecco
+beer,Beer,Cerveza,beverage,wheat,0,0,0,\bbeer\b|lager|\bstout\b|guinness
+soda,Soda / sparkling water,Gaseosa / agua con gas,beverage,,0,0,0,ginger ale|club soda|soda water|sparkling water|seltzer|\bcola\b|sprite|7-up|lemon-lime soda|tonic water|lemonade|^soda$
+liquor,Liquor,Licor,beverage,,0,0,0,\brum\b|vodka|brandy|bourbon|tequila|cognac|whiske?y|\bgin\b|kahlua|grand marnier|amaretto|liqueur|schnapps|triple sec|cointreau|frangelico|baileys|irish cream|creme de|crème de|kirsch|sambuca|ouzo|aguardiente|pisco|\bscotch\b(?! bonnet)|curacao|\bliquor\b
+coffee,Coffee,Café,beverage,,0,0,0,coffee|espresso
+tea,Tea,Té,beverage,,0,0,0,\btea\b|matcha|\bchai\b
+onion_powder,Onion powder,Cebolla en polvo,herb_spice,,0,0,0,onion powder|onion flakes|dried onion|dehydrated onion|instant minced onion
+garlic_powder,Garlic powder,Ajo en polvo,herb_spice,,0,0,0,garlic powder|granulated garlic|garlic granules
+green_onion,Green onion / chives,Cebollín / cebolla larga,vegetable,,0,0,0,green onions?|scallions?|spring onions?|chives|green shallots?
+leek,Leek,Puerro,vegetable,,0,0,0,leeks?
+onion,Onion,Cebolla,vegetable,,0,0,0,onions?|shallots?|cebolla
+garlic,Garlic,Ajo,vegetable,,0,0,0,garlic
+lemongrass,Lemongrass,Hierba luisa,herb_spice,,0,0,0,lemongrass|lemon grass
+ginger,Ginger,Jengibre,herb_spice,,0,0,0,ginger
+cornstarch,Cornstarch,Maicena,baking,,0,0,0,cornstarch|corn starch|cornflour|potato starch|tapioca|arrowroot
+sweet_potato,Sweet potato,Camote,vegetable,,0,0,0,sweet potato|\byams?\b|camote
+chips,Potato chips,Papas fritas de funda,other,,0,0,0,potato chips|\bchips$|crisps
+potato,Potato,Papa,vegetable,,0,0,0,potato|hash browns?|tater tots|french fries
+carrot,Carrot,Zanahoria,vegetable,,0,0,0,carrots?
+spice_seeds,Spice seeds (fennel / caraway / celery),Semillas para condimentar (hinojo / anís / alcaravea),herb_spice,,0,0,0,celery seeds?|fennel seeds?|caraway|anise|star anise
+celery,Celery,Apio,vegetable,,0,0,0,celery
+chili_powder,Chili powder,Ají en polvo,herb_spice,,0,0,0,chil[ie] powder|chilli powder|ancho chile powder|chipotle powder
+chili_flakes,Chili flakes / cayenne,Ají seco / cayena,herb_spice,,0,0,0,pepper flakes|crushed red pepper|chil[ie] flakes|chilli flakes|cayenne|ground red pepper|red pepper powder|aleppo
+bell_pepper,Bell pepper,Pimiento,vegetable,,0,0,0,bell peppers?|(green|red|yellow|orange|sweet|roasted red|roasted) peppers?\b|capsicum|pimientos?|pimentos?|roasted peppers
+chili_pepper,Chili pepper,Ají / chile fresco,vegetable,,0,0,0,jalape|serrano|habanero|chipotle|poblano|anaheim|green chil|\bchil(i|e|ies|es|li|lies)\b|hot peppers?|bird.?s eye|scotch bonnet|\baj[ií]\b|banana peppers?|pepperoncini|cherry peppers?|fresno
+broccoli,Broccoli,Brócoli,vegetable,,0,0,0,broccoli
+cauliflower,Cauliflower,Coliflor,vegetable,,0,0,0,cauliflower
+zucchini,Zucchini,Zucchini / zambo tierno,vegetable,,0,0,0,zucchini|courgettes?|yellow squash|summer squash|crookneck
+seeds,Seeds (sunflower / chia / flax),Semillas (girasol / chía / linaza),nut_seed,,0,0,0,sunflower seeds?|pumpkin seeds?|pepitas|flax|linseed|\bchia\b|hemp seeds?|poppy seeds?
+pumpkin_squash,Pumpkin / squash,Zapallo / calabaza,vegetable,,0,0,0,pumpkin|butternut|squash|zapallo
+pickles,Pickles / sauerkraut,Encurtidos,vegetable,,0,0,0,pickles?|relish|sauerkraut|kimchi|gherkins?|cornichons
+cucumber,Cucumber,Pepino,vegetable,,0,0,0,cucumbers?
+mushroom,Mushrooms,Champiñones,vegetable,,0,0,0,mushrooms?|portobello|portabella|shiitake|cremini|crimini|champi
+mixed_vegetables,Mixed vegetables,Vegetales mixtos,vegetable,,0,0,0,mixed vegetables|stir.fry vegetables|frozen vegetables|mixed veggies|vegetable medley
+yuca,Cassava,Yuca,vegetable,,0,0,0,\byuca\b|cassava|manioc
+cornmeal,Cornmeal,Harina de maíz,grain,,0,0,0,cornmeal|corn meal|polenta|grits|masa harina|masarepa|corn flour
+cereal,Breakfast cereal / granola,Cereal / granola,grain,wheat,0,0,0,cereal|granola|corn ?flakes|rice krispies|cheerios|muesli|bran flakes|special k|\bchex\b
+syrup,Syrup (corn / molasses / agave),Jarabe / miel de caña,sweetener,,0,0,0,corn syrup|golden syrup|molasses|agave|treacle|simple syrup|date syrup|rice syrup
+corn,Corn,Maíz / choclo,vegetable,,0,0,0,\bcorn\b|sweetcorn|maize|choclo|hominy|\bmote\b
+green_beans,Green beans,Vainitas,vegetable,,0,0,0,green beans?|string beans?|french beans|haricots? verts|wax beans|runner beans
+chickpeas,Chickpeas,Garbanzos,legume,,0,0,0,chickpeas?|garbanzo|chick peas|hummus
+lentils,Lentils,Lentejas,legume,,0,0,0,lentils?|split peas|\bdal\b|dhal
+sprouts,Sprouts,Germinados,vegetable,,0,0,0,bean sprouts?|alfalfa sprouts?|mung bean
+brussels_sprouts,Brussels sprouts,Coles de Bruselas,vegetable,,0,0,0,brussels? sprouts?
+edamame,Edamame / soybeans,Edamame / soya,legume,soy,0,0,0,edamame|soybeans?
+vanilla,Vanilla,Vainilla,baking,,0,0,0,vanilla
+coffee,Coffee,Café,beverage,,0,0,0,coffee beans
+beans,Beans,Fréjol / frijoles,legume,,0,0,0,black-eyed peas|cannellini|\bbeans?\b|frijol|fr[eé]jol
+peas,Peas,Arvejas,vegetable,,0,0,0,\bpeas?\b|snow peas|sugar snap|snap peas|petit pois|^pea$
+asparagus,Asparagus,Espárragos,vegetable,,0,0,0,asparagus
+eggplant,Eggplant,Berenjena,vegetable,,0,0,0,eggplants?|aubergines?
+avocado,Avocado,Aguacate,fruit,,0,0,0,avocados?|guacamole|aguacate
+lettuce,Lettuce / salad greens,Lechuga / hojas para ensalada,vegetable,,0,0,0,lettuce|romaine|iceberg|mixed greens|salad greens|spring mix|mesclun|arugula|\brocket\b|watercress|radicchio|endive|frisee|baby greens|field greens
+spinach,Spinach,Espinaca,vegetable,,0,0,0,spinach
+cabbage,Cabbage,Col / repollo,vegetable,,0,0,0,cabbage|coleslaw|cole slaw|\bnapa\b|savoy
+beet,Beet,Remolacha,vegetable,,0,0,0,\bbeets?\b|beetroot|remolacha
+horseradish,Horseradish,Rábano picante,condiment,,0,0,0,horseradish|wasabi
+radish,Radish,Rábano,vegetable,,0,0,0,\bradish
+olives,Olives,Aceitunas,vegetable,,0,0,0,\bolives?\b
+capers,Capers,Alcaparras,condiment,,0,0,0,capers?
+artichoke,Artichoke,Alcachofa,vegetable,,0,0,0,artichoke
+hearts_of_palm,Hearts of palm,Palmito,vegetable,,0,0,0,hearts? of palm|palmito
+parsley,Parsley,Perejil,herb_spice,,0,0,0,parsley|perejil
+cilantro,Cilantro,Cilantro,herb_spice,,0,0,0,cilantro|coriander lea|fresh coriander|culantro
+coriander,Ground coriander,Culantro en polvo,herb_spice,,0,0,0,coriander
+basil,Basil,Albahaca,herb_spice,,0,0,0,basil
+oregano,Oregano,Orégano,herb_spice,,0,0,0,oregano|marjoram
+thyme,Thyme,Tomillo,herb_spice,,0,0,0,thyme
+rosemary,Rosemary,Romero,herb_spice,,0,0,0,rosemary
+dill,Dill,Eneldo,herb_spice,,0,0,0,\bdill\b
+mint,Mint,Hierbabuena / menta,herb_spice,,0,0,0,\bmint\b|peppermint|spearmint
+sage,Sage,Salvia,herb_spice,,0,0,0,\bsage\b
+bay_leaf,Bay leaf,Hoja de laurel,herb_spice,,0,0,0,bay lea
+tarragon,Tarragon,Estragón,herb_spice,,0,0,0,tarragon
+cumin,Cumin,Comino,herb_spice,,0,0,0,cumin|comino
+paprika,Paprika,Paprika / pimentón,herb_spice,,0,0,0,paprika|piment[oó]n
+curry_powder,Curry powder,Curry en polvo,herb_spice,,0,0,0,curry|garam masala|tandoori|\bmasala\b
+turmeric,Turmeric,Cúrcuma,herb_spice,,0,0,0,turmeric|c[uú]rcuma
+cinnamon,Cinnamon,Canela,herb_spice,,0,0,0,cinnamon|canela
+nutmeg,Nutmeg,Nuez moscada,herb_spice,,0,0,0,nutmeg|\bmace\b
+cloves,Cloves,Clavo de olor,herb_spice,,0,0,0,\bcloves?\b
+allspice,Allspice,Pimienta dulce,herb_spice,,0,0,0,allspice
+cardamom,Cardamom,Cardamomo,herb_spice,,0,0,0,cardamom
+saffron,Saffron,Azafrán,herb_spice,,0,0,0,saffron
+sesame_seeds,Sesame seeds / tahini,Ajonjolí / tahini,nut_seed,sesame,0,0,0,sesame|tahini|gomasio
+peanuts,Peanuts,Maní,nut_seed,peanut,0,0,0,peanuts?
+almonds,Almonds,Almendras,nut_seed,tree_nut,0,0,0,almonds?
+walnuts,Walnuts / pecans,Nueces,nut_seed,tree_nut,0,0,0,walnuts?|pecans?
+cashews,Cashews,Marañón,nut_seed,tree_nut,0,0,0,cashews?
+water_chestnut,Water chestnuts,Castañas de agua,vegetable,,0,0,0,water chestnuts?
+other_nuts,Other nuts,Otros frutos secos,nut_seed,tree_nut,0,0,0,pistachios?|hazelnuts?|filberts?|pine nuts|pignoli|macadamia|brazil nuts|mixed nuts|\bnuts\b|chestnuts
+coconut,Coconut,Coco,fruit,,0,0,0,coconut
+crackers,Crackers,Galletas de sal,grain,wheat,0,0,0,crackers?|saltines?|graham|\britz\b|matzo|rice cakes?|wafers?
+breadcrumbs,Breadcrumbs,Pan rallado / apanadura,grain,wheat,0,0,0,bread ?crumbs|panko|croutons?|stuffing
+baking_mix,Baking mix,Mezcla para hornear / pancakes,baking,wheat;milk,0,1,0,bisquick|baking mix|biscuit mix|pancake mix|cake mix|muffin mix|brownie mix|cornbread mix|jiffy
+bread,Bread,Pan,grain,wheat,0,0,0,bread|baguette|\brolls?\b|\bbuns?\b|english muffins?|bagels?|\bpita\b|\bnaan\b|ciabatta|focaccia|croissants?|brioche|sourdough|\btoast\b|muffins?
+flour_tortilla,Flour tortillas,Tortillas de harina,grain,wheat,0,0,0,tortillas?|\bwraps?\b|burrito
+flour,Flour,Harina de trigo,baking,wheat,0,0,0,flour|semolina|wheat germ|\bbran\b|spelt
+oats,Oats,Avena,grain,wheat,0,0,0,\boats?\b|oatmeal|porridge|avena
+nutritional_yeast,Nutritional yeast,Levadura nutricional,other,,0,0,0,nutritional yeast
+yeast,Yeast,Levadura,baking,,0,0,0,\byeast\b
+rice,Rice,Arroz,grain,,0,0,0,\brice\b|arroz|risotto
+quinoa,Quinoa,Quinua,grain,,0,0,0,quinoa|quinua
+couscous,Couscous / bulgur / barley,Cuscús / trigo / cebada,grain,wheat,0,0,0,couscous|bulgh?[au]r|cracked wheat|farro|barley|freekeh
+baking_powder,Baking powder,Polvo de hornear,baking,,0,0,0,baking powder|cream of tartar
+baking_soda,Baking soda,Bicarbonato,baking,,0,0,0,baking soda|bicarbonate|bicarb
+gelatin,Gelatin,Gelatina,baking,,1,1,0,gelatin|gelatine|jell-o|jello
+tofu,Tofu,Tofu,legume,soy,0,0,0,tofu|tempeh
+brown_sugar,Brown sugar / panela,Azúcar morena / panela,sweetener,,0,0,0,brown sugar|demerara|turbinado|muscovado|panela|raw sugar|coconut sugar|piloncillo|rapadura
+powdered_sugar,Powdered sugar,Azúcar impalpable,sweetener,,0,0,0,powdered sugar|icing sugar|confectioner|10x sugar|^icing$
+sweetener,Artificial sweetener,Endulzante,sweetener,,0,0,0,splenda|sugar substitute|artificial sweetener|stevia|sweetener|\bequal\b|sweet.n low|truvia|xylitol|erythritol
+sugar,Sugar,Azúcar,sweetener,,0,0,0,sugar
+melon,Melon,Melón / sandía,fruit,,0,0,0,cantaloupes?|honeydew|watermelon|melons?
+honey,Honey,Miel,sweetener,,0,1,0,honey
+maple_syrup,Maple syrup,Miel de maple,sweetener,,0,0,0,maple|pancake syrup|waffle syrup
+syrup,Syrup (corn / molasses / agave),Jarabe / miel de caña,sweetener,,0,0,0,syrup$
+jam,Jam,Mermelada,sweetener,,0,0,0,\bjam\b|jelly|preserves|marmalade|fruit spread|mermelada
+lemon,Lemon,Limón,fruit,,0,0,0,lemon|lim[oó]n
+lime,Lime,Lima / limón sutil,fruit,,0,0,0,\blimes?\b
+orange_juice,Orange juice,Jugo de naranja,beverage,,0,0,0,orange juice
+fruit_juice,Fruit juice,Jugo de fruta,beverage,,0,0,0,apple juice|cider|cranberry juice|pineapple juice|grape juice|grapefruit juice|juice
+orange,Orange / citrus,Naranja / mandarina,fruit,,0,0,0,oranges?|mandarin|clementines?|tangerines?|satsuma|navel|grapefruit
+applesauce,Applesauce,Compota de manzana,fruit,,0,0,0,applesauce|apple sauce|apple puree
+apple,Apple,Manzana,fruit,,0,0,0,\bapples?\b|granny smith|\bfuji\b|\bgala\b|golden delicious|mcintosh|honeycrisp|pink lady
+pineapple,Pineapple,Piña,fruit,,0,0,0,pineapple|piña
+plantain,Plantain,Plátano verde / maduro,fruit,,0,0,0,plantains?|pl[aá]tanos?|\bmaduros?\b|\bverdes?\b
+banana,Banana,Guineo / banano,fruit,,0,0,0,bananas?|guineo
+dried_fruit,Dried fruit / raisins,Pasas / frutas secas,fruit,,0,0,0,raisins?|dried (cranberries|cherries|apricots|figs|fruit|mango|blueberries|dates)|craisins|sultanas|currants?|prunes|\bdates\b|\bfigs?\b
+strawberry,Strawberries,Frutillas / fresas,fruit,,0,0,0,strawberr|\bfresas?\b
+berries,Berries (blueberry / blackberry),Moras / arándanos,fruit,,0,0,0,blueberr|raspberr|blackberr|cranberr|\bberries\b|boysenberr|\bmoras?\b|a[cç]a[ií]|gooseberr|mulberr
+mango,Mango,Mango,fruit,,0,0,0,mangos?|mangoes
+papaya,Papaya,Papaya,fruit,,0,0,0,papayas?
+pear,Pear,Pera,fruit,,0,0,0,\bpears?\b
+peach,Peach / apricot,Durazno / albaricoque,fruit,,0,0,0,peach|nectarine|apricots?
+grapes,Grapes,Uvas,fruit,,0,0,0,\bgrapes?\b
+cherries,Cherries,Cerezas,fruit,,0,0,0,cherr
+kiwi,Kiwi,Kiwi,fruit,,0,0,0,kiwi
+plum,Plum,Ciruela,fruit,,0,0,0,\bplums?\b
+passion_fruit,Passion fruit,Maracuyá,fruit,,0,0,0,passion ?fruit|maracuy
+tamarind,Tamarind,Tamarindo,fruit,,0,0,0,tamarind
+rhubarb,Rhubarb,Ruibarbo,vegetable,,0,0,0,rhubarb
+liquid_smoke,Liquid smoke / browning sauce,Humo líquido / colorante para salsas,condiment,,0,0,0,liquid smoke|kitchen bouquet|browning sauce|gravy master
+marshmallow_creme,Marshmallow creme,Crema de malvavisco,sweetener,egg,0,1,0,marshmallow (creme|cream|fluff)|\bfluff\b
+marshmallows,Marshmallows,Malvaviscos / masmelos,sweetener,,1,1,0,marshmallows?
+parsnip,Parsnip,Chirivía,vegetable,,0,0,0,parsnips?
+turnip,Turnip,Nabo,vegetable,,0,0,0,turnips?
+jicama,Jicama,Jícama,vegetable,,0,0,0,j[ií]cama
+okra,Okra,Okra / quimbombó,vegetable,,0,0,0,\bokra\b
+leafy_greens,Leafy greens (kale / chard),Hojas verdes (acelga / col rizada),vegetable,,0,0,0,escarole|^(fresh |mixed |dark )?greens$
+alfredo_sauce,Alfredo sauce,Salsa Alfredo,dairy,milk,0,1,0,alfredo
+hot_sauce,Hot sauce,Salsa picante / ají,condiment,,0,0,0,adobo sauce
+seasoning_mix,Seasoning mix,Sazonador / condimento mixto,herb_spice,,0,0,0,mixed spice
+spice_seeds,Spice seeds (fennel / caraway / celery),Semillas para condimentar (hinojo / anís / alcaravea),herb_spice,,0,0,0,ground fennel|fenugreek|asafoetida
+fennel,Fennel bulb,Hinojo,vegetable,,0,0,0,fennel
+mixed_herbs,Mixed herbs,Hierbas mixtas,herb_spice,,0,0,0,\bherbs?\b|^(dried |fresh )?savory$|summer savory
+rose_water,Rose / orange-flower water,Agua de rosas / azahar,baking,,0,0,0,rose ?water|orange ?flower water
+miso,Miso,Miso,condiment,soy,0,0,0,\bmiso\b
+dried_fruit,Dried fruit / raisins,Pasas / frutas secas,fruit,,0,0,0,\bsultanas?\b|\bprunes?\b
+wheat_gluten,Vital wheat gluten,Gluten de trigo,baking,wheat,0,0,0,wheat gluten|^gluten$|gluten flour
+xanthan_gum,Xanthan gum,Goma xantana,baking,,0,0,0,xanthan
+seaweed,Seaweed (nori),Alga nori,vegetable,,0,0,0,\bnori\b|seaweed|\bkombu\b|wakame
+carob,Carob,Algarrobo en polvo,baking,,0,0,0,carob
+msg,MSG,Glutamato monosódico (Ajinomoto),condiment,,0,0,0,\bmsg\b|monosodium glutamate
+chutney,Chutney,Chutney,condiment,,0,0,0,chutney
+pomegranate,Pomegranate,Granada,fruit,,0,0,0,pomegranate
+beer,Beer,Cerveza,beverage,wheat,0,0,0,\bale\b
+ladyfingers,Ladyfingers,Bizcochos de soletilla,baking,wheat;egg,0,1,0,lady ?fingers|savoiardi
+fruit_juice,Fruit juice,Jugo de fruta,beverage,,0,0,0,limeade|lemonade
+liquor,Liquor,Licor,beverage,,0,0,0,calvados|limoncello|chambord|drambuie|galliano|midori
+cake,Cake (ready-made),Bizcocho / queque,baking,wheat;egg;milk,0,1,0,\bcakes?\b
+protein_powder,Protein powder,Proteína en polvo,other,milk,0,1,0,protein powder|\bwhey\b
+crackers,Crackers,Galletas de sal,grain,wheat,0,0,0,pretzels?
+food_coloring,Food coloring,Colorante de alimentos,baking,,0,0,0,colou?ring
+almonds,Almonds,Almendras,nut_seed,tree_nut,0,0,0,marzipan
+black_pepper,Black pepper,Pimienta,staple,,0,0,1,\bpepper(corns?)?\b|pimienta

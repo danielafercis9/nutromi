@@ -1,0 +1,9 @@
+# Only what the running API needs (the server image installs this; requirements.txt is for the full pipeline)
+pandas>=2.2
+numpy>=2.0
+scipy>=1.13
+scikit-learn>=1.5
+xgboost>=2.0
+pyarrow>=18
+fastapi>=0.115
+uvicorn>=0.30

@@ -1,0 +1,84 @@
+{
+  "model_version": "ltr_v1",
+  "served_ml_share": 0.5,
+  "features": [
+    "coverage",
+    "pantry_use",
+    "n_have",
+    "n_missing",
+    "missing_cost",
+    "pantry_tfidf_sim",
+    "has_profile",
+    "profile_sim_mean",
+    "profile_sim_max",
+    "profile_meal_type_share",
+    "log_reviews",
+    "bayes_rating",
+    "log_total_min",
+    "n_core",
+    "kcal",
+    "protein_g",
+    "carbs_g",
+    "fat_g",
+    "nutrition_reliable",
+    "cost_per_serving",
+    "is_vegetarian",
+    "type_main",
+    "type_breakfast",
+    "type_snack",
+    "type_dessert",
+    "type_drink",
+    "type_sauce",
+    "type_bread"
+  ],
+  "trained": "2026-11-28 01:02",
+  "best_iteration": 1470,
+  "params": {
+    "objective": "rank:ndcg",
+    "eval_metric": "ndcg@5",
+    "n_estimators": 1500,
+    "learning_rate": 0.1,
+    "max_depth": 6,
+    "min_child_weight": 5,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "tree_method": "hist",
+    "early_stopping_rounds": 200,
+    "random_state": 42
+  },
+  "taste_dropout": 0.3,
+  "test_metrics": {
+    "popularity-matched \u00b7 known user": {
+      "NDCG@5": 0.0789,
+      "Recall@5": 0.1196,
+      "MRR": 0.0971,
+      "top5 distinct recipes": 5668,
+      "top5 avg missing $": 4.9131,
+      "top5 avg coverage": 0.417
+    },
+    "popularity-matched \u00b7 new user": {
+      "NDCG@5": 0.0736,
+      "Recall@5": 0.113,
+      "MRR": 0.0908,
+      "top5 distinct recipes": 4733,
+      "top5 avg missing $": 5.0528,
+      "top5 avg coverage": 0.4308
+    },
+    "random \u00b7 known user": {
+      "NDCG@5": 0.3689,
+      "Recall@5": 0.4986,
+      "MRR": 0.3581,
+      "top5 distinct recipes": 5868,
+      "top5 avg missing $": 5.0971,
+      "top5 avg coverage": 0.3909
+    },
+    "random \u00b7 new user": {
+      "NDCG@5": 0.3751,
+      "Recall@5": 0.5107,
+      "MRR": 0.3614,
+      "top5 distinct recipes": 5059,
+      "top5 avg missing $": 5.2477,
+      "top5 avg coverage": 0.3848
+    }
+  }
+}

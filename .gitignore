@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# raw Kaggle downloads (too big; re-download, see README)
+data/raw/
+
+# generated pipeline files, except the three the API needs at startup
+data/processed/*
+!data/processed/catalog.parquet
+!data/processed/recipe_ingredients.parquet
+!data/processed/recipe_popularity.parquet
+
+# runtime logs
+data/interactions/
+
+# class presentations (personal files, not part of the deployed project)
+FirstPresentation/
+
+# local Claude settings
+.claude/settings.local.json

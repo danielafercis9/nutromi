@@ -44,6 +44,7 @@ request. A recipe is kept only if every ingredient is recognized (safety for all
 ```
 
 Then open `http://localhost:8000/docs` to try every call. The JSON shapes are in `docs/api_contract.md`.
+To put it online for the app (Hugging Face Spaces), follow `docs/deployment.md`.
 Two models answer the same call (request field `model`):
 - `baseline` (step 4): rule-based on purpose, hard filters + a weighted score (pantry coverage 45%,
   nutrition goal 25%, cost 15%, rating 15%). The comparison point.

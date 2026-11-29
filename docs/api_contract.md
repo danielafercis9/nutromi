@@ -12,9 +12,13 @@
 
 This is the agreement between the Android app (Kotlin) and the recommendation backend (Python/FastAPI).
 
-- Run it: `.venv\Scripts\python -m uvicorn nutromi.api:app --app-dir src --host 0.0.0.0 --port 8000`
-  (from the project folder). Interactive docs to try every call: `http://localhost:8000/docs`
-- Base URL: `http://<laptop-ip>:8000` from a phone on the same Wi-Fi; Android emulator → `http://10.0.2.2:8000`
+- **Live base URL: `https://nutromi-api.onrender.com`** (works from any network). Try every call in the
+  browser at https://nutromi-api.onrender.com/docs
+- The free server sleeps after 15 min without requests; the first request then takes ~1 minute. Use a
+  60–90 s timeout and show a "waking up the server…" message; later requests take ~0.5 s.
+- Local alternative: `.venv\Scripts\python -m uvicorn nutromi.api:app --app-dir src --host 0.0.0.0 --port 8000`
+  (from the project folder), then `http://<laptop-ip>:8000` from a phone on the same Wi-Fi, or
+  `http://10.0.2.2:8000` from the Android emulator.
 - Format: JSON, UTF-8. Money in USD, energy in kcal, macros in grams, time in minutes.
 - Auth: `Authorization: Bearer <Supabase JWT>` is planned; the current version accepts requests without it.
 

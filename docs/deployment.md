@@ -36,7 +36,7 @@ git push -u origin main
 
 ## For your groupmate
 
-- Base URL for the app: the Render URL from step 5 (HTTPS, works from any network).
+- Base URL for the app: **`https://nutromi-api.onrender.com`** (live since 2026-11-28; HTTPS, any network).
 - JSON shapes: `docs/api_contract.md`.
 - **The free instance sleeps after 15 minutes without requests**; the next request takes ~1 minute while it
   wakes up, then it's fast again. In the app, use a long timeout (60–90 s) and a "waking up the server…"

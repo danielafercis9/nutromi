@@ -1,5 +1,8 @@
 # Nutromi: recommendation model
 
+**Live API:** https://nutromi-api.onrender.com (try it at [/docs](https://nutromi-api.onrender.com/docs)).
+It sleeps after 15 minutes without use, so the first request can take ~1 minute.
+
 Recommends recipes from what a student has in the pantry, their budget, time and nutrition goal.
 
 ## Setup (Windows)

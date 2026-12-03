@@ -7,3 +7,6 @@ fastapi>=0.115
 uvicorn>=0.30
 pytest
 httpx
+# notebook (notebooks/entrenamiento_ranker.ipynb)
+matplotlib
+jupyter

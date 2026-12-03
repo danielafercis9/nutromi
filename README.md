@@ -29,6 +29,9 @@ request. A recipe is kept only if every ingredient is recognized (safety for all
 | 5a. Learning-to-rank data from reviews | `scripts/04_build_ltr_dataset.py` (needs `data/raw/reviews.parquet` from the Kaggle zip) | `data/processed/ltr_*.parquet`, `data/processed/recipe_popularity.parquet` |
 | 5b. Train XGBoost ranker + evaluate vs baseline | `scripts/05_train_evaluate.py` (features: `src/nutromi/features.py`) | `models/ltr_v1.json`, `reports/evaluation_report.md` |
 
+The same training and evaluation, explained step by step with charts (in Spanish):
+`notebooks/entrenamiento_ranker.ipynb`.
+
 ## Run the API
 
 ```powershell
@@ -51,6 +54,7 @@ Two models answer the same call (request field `model`):
 - `data/reference/ingredients.csv`: hand-made ingredient dictionary (committed). Rules are tried **top to bottom** and the first match wins, so put specific names above general ones. Run `.venv\Scripts\python -m pytest tests -q` after every edit.
 - `tests/`: matcher tests (`.venv\Scripts\python -m pytest tests -q`)
 - `scripts/`: numbered pipeline steps, run in order
+- `notebooks/`: step-by-step explanation of the model training and evaluation (with charts)
 - `data/raw/`: original downloads (not committed)
 - `data/processed/`: generated files (not committed)
 - `reports/`: audit and experiment results

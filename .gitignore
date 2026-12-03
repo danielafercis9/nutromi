@@ -19,5 +19,5 @@ data/interactions/
 # class presentations (personal files, not part of the deployed project)
 FirstPresentation/
 
-# local Claude settings
-.claude/settings.local.json
+# local Claude Code settings (not part of the project)
+.claude/
